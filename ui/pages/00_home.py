@@ -107,7 +107,7 @@ def render():
     with st.container():
         rc = st.columns(6)
         rc[0].metric("Baseline Plan", format_currency(sol_nom.total_cost) + "/day")
-        rc[1].metric("Per Person", format_currency(sol_nom.cost_per_person) + "/day")
+        rc[1].metric("Per Person", format_currency(sol_nom.cost_per_person, decimals=2) + "/day")
         rc[2].metric("Nutrition", f"{sol_nom.nutrient_slack:.0%}")
         if r95:
             rc[3].metric("With 95% Safety", format_currency(r95.total_cost) + "/day",
@@ -174,7 +174,7 @@ Each person needs **2,100 kcal/day** plus 12 essential nutrients.
 def _tab_nominal(scenario, sol):
     st.markdown(
         f"### Cheapest feasible plan: **{format_currency(sol.total_cost)}/day** "
-        f"({format_currency(sol.cost_per_person)}/person)"
+        f"({format_currency(sol.cost_per_person, decimals=2)}/person)"
     )
     st.caption("Assumes every price is exactly as expected.")
 
@@ -219,7 +219,7 @@ def _tab_budget(scenario, sol_full):
     col2.metric("Nutrition", f"{coverage:.0%}",
                  delta=f"{(coverage - 1):.0%} vs full", delta_color="inverse")
     col3.metric("Calories", f"{kcal:,} / 2,100")
-    col4.metric("Cost/Person", format_currency(sol_b.cost_per_person) + "/day")
+    col4.metric("Cost/Person", format_currency(sol_b.cost_per_person, decimals=2) + "/day")
 
     # Side by side: progress bars for full vs budget
     col_full, col_budget = st.columns(2)

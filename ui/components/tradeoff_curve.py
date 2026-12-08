@@ -35,7 +35,7 @@ def plot_tradeoff_curve(
             f"Robustness: {s.robustness_level:.1%}",
             f"Total Cost: {format_currency(s.total_cost)}",
             f"Slack: {s.nutrient_slack:.3f}",
-            f"Cost/Person: {format_currency(s.cost_per_person)}",
+            f"Cost/Person: {format_currency(s.cost_per_person, decimals=2)}",
             f"Intl Procurement: {s.international_procurement_ratio:.1%}",
         ]
         hover_texts.append("<br>".join(parts))

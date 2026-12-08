@@ -68,11 +68,11 @@ pio.templates["food_relief"] = LAYOUT_TEMPLATE
 pio.templates.default = "food_relief"
 
 
-def format_currency(value: float, currency: str = "USD") -> str:
+def format_currency(value: float, currency: str = "USD", *, decimals: int = 0) -> str:
     """Format a value as currency."""
     if currency == "USD":
-        return f"${value:,.0f}"
-    return f"{value:,.0f} {currency}"
+        return f"${value:,.{decimals}f}"
+    return f"{value:,.{decimals}f} {currency}"
 
 
 def format_tons(value: float) -> str:

@@ -31,14 +31,17 @@ def generate_ops_brief(
     # ── Cost summary ──
     lines.append("## Cost Summary")
     lines.append(f"- **Total daily cost:** {format_currency(sol.total_cost)}")
-    lines.append(f"- **Per person:** {format_currency(sol.cost_per_person)}/day")
+    lines.append(f"- **Per person:** {format_currency(sol.cost_per_person, decimals=2)}/day")
     lines.append(f"- **Procurement:** {format_currency(sol.procurement_cost)} ({sol.procurement_ratio:.0%})")
     lines.append(f"- **Transportation:** {format_currency(sol.transportation_cost)} ({sol.transportation_ratio:.0%})")
 
     if sol_baseline:
         delta = sol.total_cost - sol_baseline.total_cost
-        pct = delta / sol_baseline.total_cost * 100 if sol_baseline.total_cost else 0
-        lines.append(f"- **vs baseline:** {format_currency(delta):+} ({pct:+.1f}%)")
+        sign = "-" if delta < 0 else "+"
+        comparison = f"- **vs baseline:** {sign}{format_currency(abs(delta))}"
+        if sol_baseline.total_cost:
+            comparison += f" ({delta / sol_baseline.total_cost:+.1%})"
+        lines.append(comparison)
     lines.append("")
 
     # ── Nutrition ──

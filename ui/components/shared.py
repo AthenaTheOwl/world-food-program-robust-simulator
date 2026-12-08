@@ -57,7 +57,7 @@ def delta_ribbon(label: str, sol: SolutionResult, sol_baseline: SolutionResult):
     cols[2].metric("Coverage", f"{sol.nutrient_slack:.0%}")
     cols[3].metric("Int'l Sourcing", f"{sol.international_procurement_ratio:.0%}",
                     delta=f"{intl_delta:+.0%} vs baseline", delta_color="off")
-    cols[4].metric("Cost/Person", format_currency(sol.cost_per_person) + "/day")
+    cols[4].metric("Cost/Person", format_currency(sol.cost_per_person, decimals=2) + "/day")
 
 
 def what_changed(lines: list[str]):
@@ -75,7 +75,7 @@ def solution_summary_ribbon(scenario: Scenario, sol: SolutionResult, label: str 
     """Compact plan summary — used as a persistent header on analyst pages."""
     cols = st.columns(6)
     cols[0].metric(label, format_currency(sol.total_cost) + "/day")
-    cols[1].metric("Per Person", format_currency(sol.cost_per_person))
+    cols[1].metric("Per Person", format_currency(sol.cost_per_person, decimals=2))
     cols[2].metric("Nutrition", f"{sol.nutrient_slack:.0%}")
     cols[3].metric("Int'l Share", f"{sol.international_procurement_ratio:.0%}")
     cols[4].metric("Procurement", f"{sol.num_active_procurement} active")
