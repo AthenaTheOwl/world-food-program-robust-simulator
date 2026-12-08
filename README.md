@@ -6,7 +6,13 @@
 
 This Streamlit app walks through a food-relief planning problem under uncertainty: what to buy, where to source it, how to ship it, and what breaks when prices spike, routes close, or the budget gets cut.
 
-The pre-loaded scenario is based on a Syria food-assistance exercise.
+The pre-loaded scenario is a 2021 Syria food-assistance teaching case.
+
+## A fuel shock in the same network
+
+WFP reported a **40% diesel-price increase in September 2026** in Syria. Suppose diesel represents half the cost of domestic Syrian freight. That makes those freight rates 20% higher on the teaching network. Keeping the original plan then costs $31,697.04/day. Reoptimizing costs $31,696.73/day, recovering just $0.31 of the $650.72 increase. If the whole domestic freight tariff moves with diesel, the saving grows to $118.93/day. All three plans meet the same modeled demand. For a planner using this exercise, the fuel share deserves a better estimate before spending time on rerouting. [WFP October brief, p. 1](https://docs.wfp.org/api/documents/WFP-0000176818/download/#page=1)
+
+Run `python -m reports.syria_diesel` for all four sensitivities, or use **Price Risk** on the guided overview. The measured input is the diesel-price change. The freight shares, routes and costs belong to the exercise.
 
 ## Seven rooms
 

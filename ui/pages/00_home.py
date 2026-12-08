@@ -99,7 +99,7 @@ def render():
     # ── HERO ──
     st.markdown("## Feeding 77,000 People Under Uncertainty")
     st.caption(
-        "A real WFP Syria scenario. 7 tabs, each one decision. "
+        "Syria teaching scenario (2021). The Price Risk tab replays a September 2026 diesel shock. "
         "Start left, work right."
     )
 
@@ -130,7 +130,7 @@ def render():
     with tabs[0]: _tab_problem(scenario)
     with tabs[1]: _tab_nominal(scenario, sol_nom)
     with tabs[2]: _tab_budget(scenario, sol_nom)
-    with tabs[3]: _tab_uncertainty()
+    with tabs[3]: _tab_uncertainty(sol_nom)
     with tabs[4]: _tab_robust(scenario, sol_nom, sweep)
     with tabs[5]: _tab_monte_carlo(scenario)
     with tabs[6]: _tab_adaptive(scenario, sol_nom, r95)
@@ -238,7 +238,36 @@ def _tab_budget(scenario, sol_full):
 
 # ── TAB 4: Price Risk ──
 
-def _tab_uncertainty():
+@st.cache_data
+def _diesel_replay(share):
+    from reports.syria_diesel import replay
+
+    scenario = _load_scenario()
+    return replay(scenario, _solve_nominal(scenario.name), share)
+
+
+def _tab_uncertainty(sol_nom):
+    from reports.syria_diesel import SOURCE
+
+    st.markdown("### What if the diesel increase reaches freight rates?")
+    st.markdown(
+        "WFP’s October 2026 Syria brief reports a 40% diesel-price increase in September. "
+        "This exercise applies that change to the assumed fuel share of domestic Syrian freight "
+        "on the 2021 network. Food prices and cross-border freight stay at the exercise rates. "
+        f"[WFP country brief, p. 1]({SOURCE})"
+    )
+    share = st.select_slider("Assumed diesel share of domestic freight", [0, 25, 50, 100], value=50)
+    result = _diesel_replay(share / 100)
+    fixed = result["fixed_daily_cost"]
+    reoptimized = result["reoptimized_daily_cost"]
+    st.write(
+        f"At a {share}% fuel share, the original plan costs ${fixed:,.2f}/day at the revised rates. "
+        f"Choosing suppliers and routes again costs ${reoptimized:,.2f}/day, against "
+        f"${sol_nom.total_cost:,.2f}/day before the shock. "
+        f"Replanning recovers ${max(0, fixed - reoptimized):,.2f}/day. "
+        f"Unserved demand is {result['unserved_person_equivalents']:,.0f} person-equivalents."
+    )
+
     st.markdown("### The real threat: prices you can't predict")
 
     col1, col2 = st.columns([3, 2])
