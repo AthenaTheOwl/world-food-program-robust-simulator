@@ -247,7 +247,7 @@ def _diesel_replay(share):
 
 
 def _tab_uncertainty(sol_nom):
-    from reports.syria_diesel import SOURCE
+    from reports.syria_diesel import SOURCE, switching_economics
 
     st.markdown("### What if the diesel increase reaches freight rates?")
     st.markdown(
@@ -267,6 +267,18 @@ def _tab_uncertainty(sol_nom):
         f"Replanning recovers ${max(0, fixed - reoptimized):,.2f}/day. "
         f"Unserved demand is {result['unserved_person_equivalents']:,.0f} person-equivalents."
     )
+
+    st.markdown("#### When does changing suppliers and routes pay?")
+    cost = st.number_input("Assumed one-time changeover cost (USD)", min_value=0, value=250)
+    days = st.number_input("Days the freight rates persist", min_value=1, value=7)
+    break_even, net = switching_economics(result, cost, days)
+    if break_even is None:
+        st.write("The revised plan produces no daily saving at the displayed precision to recover the changeover cost.")
+    else:
+        st.write(f"The revised plan recovers the changeover cost after {break_even:,} full days.")
+    amount = f"-${abs(net):,.2f}" if net < 0 else f"${net:,.2f}"
+    st.metric(f"Net savings from changing the plan over {days} days", amount)
+    st.caption("Both plans repeat the same daily demand and freight rates. The changeover cost is a teaching assumption.")
 
     st.markdown("### The real threat: prices you can't predict")
 

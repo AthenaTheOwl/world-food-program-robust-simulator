@@ -10,6 +10,8 @@ The pre-loaded scenario is a 2021 Syria food-assistance teaching case.
 
 ## A fuel shock in the same network
 
+When is it worth changing the plan? Set the one-time cost and the number of days the rates persist in **Price Risk**. At a $250 changeover cost and seven days, the revised plan costs $247.83 more if fuel makes up half the domestic freight tariff. If fuel makes up the entire tariff, switching saves $582.51 and covers its cost on day three. Each model plan serves the same demand. Reproduce the comparison with `python -m reports.syria_diesel --switch-cost 250 --days 7`.
+
 WFP reported a **40% diesel-price increase in September 2026** in Syria. Suppose diesel represents half the cost of domestic Syrian freight. That makes those freight rates 20% higher on the teaching network. Keeping the original plan then costs $31,697.04/day. Reoptimizing costs $31,696.73/day, recovering just $0.31 of the $650.72 increase. If the whole domestic freight tariff moves with diesel, the saving grows to $118.93/day. All three plans meet the same modeled demand. For a planner using this exercise, the fuel share deserves a better estimate before spending time on rerouting. [WFP October brief, p. 1](https://docs.wfp.org/api/documents/WFP-0000176818/download/#page=1)
 
 Run `python -m reports.syria_diesel` for all four sensitivities, or use **Price Risk** on the guided overview. The measured input is the diesel-price change. The freight shares, routes and costs belong to the exercise.
